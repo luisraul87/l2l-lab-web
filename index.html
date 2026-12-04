@@ -287,11 +287,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    fotos: rutas tipo "img/proyecto/01.jpg" (si está vacío se muestra un marcador). */
 const PROYECTOS = [
   {
-    titulo: "Concepción Arenal",
-    lugar: "Barcelona", año: "2026", cat: "vivienda", tipo: "Reforma integral de vivienda",
-    texto: ["Reforma integral de vivienda con redistribución, nueva cocina y baños, y climatización por conductos.",
-            "L2L desarrolló el proyecto, el presupuesto por partidas y la coordinación de los industriales durante la obra."],
-    datos: { "Alcance": "Diseño + gestión de obra", "Estado": "En ejecución" },
+    titulo: "Maragall 135",
+    lugar: "Barcelona", año: "", cat: "vivienda", tipo: "Reforma de vivienda",
+    texto: ["Reforma de vivienda desarrollada por L2L: diseño, presupuesto por partidas y coordinación de la obra."],
+    datos: { "Alcance": "Diseño + gestión de obra" },
+    fotos: []
+  },
+  {
+    titulo: "Olot 11",
+    lugar: "Santa Coloma de Gramenet", año: "2026", cat: "vivienda", tipo: "Reforma integral de vivienda",
+    texto: ["Reforma integral de vivienda con nueva distribución, desde los primeros planos hasta los repasos finales y la entrega.",
+            "L2L se encargó del proyecto, el presupuesto, la coordinación de los industriales y el seguimiento de la obra."],
+    datos: { "Alcance": "Diseño + gestión de obra", "Estado": "Entregado" },
+    fotos: []
+  },
+  {
+    titulo: "Marina 305",
+    lugar: "Barcelona", año: "2026", cat: "vivienda", tipo: "Reforma de vivienda",
+    texto: ["Reforma de vivienda con nueva cocina, gestionada por L2L desde el diseño y el presupuesto hasta la ejecución."],
+    datos: { "Alcance": "Diseño + gestión de obra" },
     fotos: []
   },
   {
@@ -299,6 +313,21 @@ const PROYECTOS = [
     lugar: "Terrassa", año: "2026", cat: "vivienda", tipo: "Reforma de vivienda",
     texto: ["Reforma de vivienda gestionada de principio a fin: definición de acabados, presupuesto cerrado y supervisión de la obra hasta la entrega."],
     datos: { "Alcance": "Diseño + gestión de obra", "Estado": "Entregado" },
+    fotos: []
+  },
+  {
+    titulo: "Concepción Arenal",
+    lugar: "Barcelona", año: "2026", cat: "vivienda", tipo: "Reforma integral de vivienda",
+    texto: ["Reforma integral de vivienda con redistribución, nueva cocina y baños, y climatización por conductos.",
+            "L2L desarrolló el proyecto, el presupuesto por partidas y la coordinación de los industriales durante la obra."],
+    datos: { "Alcance": "Diseño + gestión de obra" },
+    fotos: []
+  },
+  {
+    titulo: "DELULU Lisboa",
+    lugar: "Lisboa", año: "", cat: "efimero", tipo: "Diseño de stand",
+    texto: ["Diseño de stand para feria: un espacio efímero que traslada la identidad de la marca a una pieza construida, pensada para atraer al visitante y ordenar su recorrido."],
+    datos: { "Alcance": "Diseño y visualización 3D" },
     fotos: []
   },
   {
@@ -310,16 +339,9 @@ const PROYECTOS = [
     fotos: []
   },
   {
-    titulo: "Meridiana 297",
-    lugar: "Barcelona", año: "2027", cat: "vivienda", tipo: "Reforma integral de vivienda",
-    texto: ["Reforma integral de vivienda en la Avenida Meridiana, desarrollada con el sistema de proyecto de L2L: briefing, diseño, memoria de calidades y presupuesto por partidas."],
-    datos: { "Alcance": "Diseño + gestión de obra", "Estado": "En proyecto" },
-    fotos: []
-  },
-  {
-    titulo: "DELULU",
-    lugar: "Barcelona", año: "2026", cat: "efimero", tipo: "Diseño de stand",
-    texto: ["Propuesta de stand para concurso: un espacio efímero que traslada la identidad de la marca a una pieza construida, pensada para atraer y ordenar el recorrido del visitante."],
+    titulo: "DELULU Roma",
+    lugar: "Roma", año: "2026", cat: "efimero", tipo: "Diseño de stand",
+    texto: ["Diseño de stand para feria, desarrollado junto a la productora del montaje: concepto, modelado 3D y visualizaciones para la aprobación de la marca."],
     datos: { "Alcance": "Diseño y visualización 3D" },
     fotos: []
   }
@@ -335,7 +357,7 @@ PROYECTOS.forEach((p, i) => {
   const el = document.createElement('article');
   el.className = 'card reveal'; el.dataset.cat = p.cat;
   el.innerHTML = `<div class="frame">${img(p.fotos[0], i, p.titulo)}</div>
-    <div class="meta"><div><h3>${p.titulo}</h3><p class="tag">${p.tipo}</p></div><span>${p.lugar}<br>${p.año}</span></div>`;
+    <div class="meta"><div><h3>${p.titulo}</h3><p class="tag">${p.tipo}</p></div><span>${p.lugar}${p.año ? "<br>"+p.año : ""}</span></div>`;
   el.onclick = () => openP(p, i);
   grid.appendChild(el);
 });
@@ -349,7 +371,7 @@ function openP(p, i){
   document.getElementById('m-title').textContent = p.titulo;
   document.getElementById('m-desc').innerHTML = p.texto.map(t => `<p>${t}</p>`).join('');
   document.getElementById('m-data').innerHTML =
-    Object.entries({ "Ubicación": p.lugar, "Año": p.año, ...p.datos }).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    Object.entries({ "Ubicación": p.lugar, ...(p.año ? { "Año": p.año } : {}), ...p.datos }).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   modal.showModal();
 }
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });

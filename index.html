@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2L · Arquitectura interior y gestión de reformas · Barcelona</title>
+<meta name="description" content="L2L es un estudio de arquitectura interior, interiorismo y gestión integral de reformas en Barcelona. Del diseño y la definición económica a la supervisión de la obra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ec; --paper:#fbfaf7; --ink:#1d1c1a; --mute:#6f6a63; --line:#d9d3ca;
+  --accent:#8a6a4f; --dark:#22211f;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(244,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:400 26px/1 var(--serif);letter-spacing:.02em}
+.logo span{color:var(--accent)}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:14px}
+.nav ul a{color:var(--mute);transition:color .2s}
+.nav ul a:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;font:500 14px var(--sans);cursor:pointer;color:var(--ink)}
+@media(max-width:760px){
+  .nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:16px var(--pad);font-size:16px;color:var(--ink)}
+  .menu-btn{display:block}
+}
+
+/* hero */
+.hero{padding:clamp(56px,10vw,120px) 0 clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:1.02;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-foot{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:48px}
+.hero-foot p{max-width:52ch;color:var(--mute);font-size:18px}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--ink);font-size:14px;letter-spacing:.04em;transition:all .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.hero-img{aspect-ratio:21/9;margin-top:clamp(40px,6vw,72px)}
+@media(max-width:760px){.hero-foot{grid-template-columns:1fr}.hero-img{aspect-ratio:4/3}}
+
+/* placeholder images */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#cfc6b8,#b9ad9c 55%,#a39582)}
+.ph::after{content:attr(data-label);position:absolute;left:16px;bottom:14px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.ph.v2{background:linear-gradient(160deg,#d8d0c4,#c2b5a3 60%,#9d8b75)}
+.ph.v3{background:linear-gradient(120deg,#b7ada0,#9e9284 60%,#7f7366)}
+.ph.v4{background:linear-gradient(150deg,#e2d6c7,#cdb59b 60%,#b08f73)}
+
+/* sections */
+section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 2fr;gap:40px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head h2{font-size:clamp(32px,4.5vw,56px);line-height:1.08}
+.sec-head p{color:var(--mute);font-size:18px;max-width:56ch;align-self:end}
+@media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:16px}}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filters button{background:none;border:1px solid var(--line);padding:8px 16px;font:400 13px var(--sans);color:var(--mute);cursor:pointer;transition:all .2s}
+.filters button.on,.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.5vw,32px)}
+.card{grid-column:span 6;cursor:pointer}
+.card:nth-child(3n+1){grid-column:span 7}
+.card:nth-child(3n+2){grid-column:span 5}
+.card:nth-child(3n){grid-column:span 12}
+.card .img{aspect-ratio:4/3;transition:transform .6s ease}
+.card:nth-child(3n) .img{aspect-ratio:21/9}
+.card .frame{overflow:hidden}
+.card:hover .img{transform:scale(1.03)}
+.card .meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px}
+.card h3{font-size:24px;line-height:1.2}
+.card .meta span{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.card .tag{font-size:13px;color:var(--mute);margin-top:4px}
+.card.hide{display:none}
+@media(max-width:760px){.card,.card:nth-child(n){grid-column:span 12}.card:nth-child(3n) .img{aspect-ratio:4/3}}
+
+/* project modal */
+dialog{border:0;max-width:min(1100px,94vw);width:100%;max-height:92vh;margin:auto;background:var(--paper);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(20,19,17,.7)}
+.m-inner{display:grid;grid-template-columns:1.4fr 1fr}
+.m-imgs{display:grid;gap:4px}
+.m-imgs .ph{aspect-ratio:4/3}
+.m-text{padding:clamp(24px,4vw,48px);position:sticky;top:0;align-self:start}
+.m-text h3{font-size:clamp(28px,3vw,40px);line-height:1.1;margin:12px 0 20px}
+.m-text p{color:var(--mute);margin-bottom:16px}
+.m-text dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.m-text dt{color:var(--mute)}
+.close{position:absolute;top:12px;right:16px;background:var(--paper);border:0;font-size:28px;line-height:1;cursor:pointer;width:40px;height:40px;z-index:2}
+@media(max-width:760px){.m-inner{grid-template-columns:1fr}.m-text{position:static}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.svc{padding:32px 32px 32px 0;border-right:1px solid var(--line)}
+.svc+.svc{padding-left:32px}
+.svc:last-child{border-right:0}
+.svc .n{font:300 14px var(--serif);color:var(--accent)}
+.svc h3{font-size:28px;margin:12px 0 16px}
+.svc p{color:var(--mute);margin-bottom:16px}
+.svc ul{list-style:none;font-size:14px}
+.svc li{padding:8px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){.services{grid-template-columns:1fr}.svc,.svc+.svc{padding:32px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* method */
+.method{background:var(--dark);color:#ece7df;border-top:0}
+.method .sec-head p,.method .eyebrow{color:#a39c92}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;counter-reset:s}
+.step{border-top:1px solid #4a4743;padding-top:20px}
+.step::before{counter-increment:s;content:"0" counter(s);font:300 40px/1 var(--serif);color:#c9a888;display:block;margin-bottom:20px}
+.step h3{font-size:20px;margin-bottom:10px}
+.step p{font-size:14px;color:#a39c92}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* studio */
+.studio{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:start}
+.studio .ph{aspect-ratio:4/5}
+.studio h2{font-size:clamp(32px,4.5vw,56px);line-height:1.08;margin:16px 0 28px}
+.studio p{color:var(--mute);font-size:17px;margin-bottom:18px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+.facts b{display:block;font:300 44px/1 var(--serif);margin-bottom:8px}
+.facts span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.studio .ph{aspect-ratio:4/3}}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(40px,7vw,88px);line-height:1.02;max-width:14ch;margin:20px auto 28px}
+.contact p{color:var(--mute);max-width:48ch;margin:0 auto 40px;font-size:18px}
+.contact .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.card .img{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">L2L<span>.</span></a>
+    <button class="menu-btn" aria-label="Abrir menú" onclick="document.querySelector('.nav ul').classList.toggle('open')">Menú</button>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#estudio">Estudio</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow reveal">Arquitectura interior · Interiorismo · Gestión de reformas — Barcelona</p>
+    <h1 class="reveal" style="margin-top:28px">Espacios bien pensados, <em>obras bajo control.</em></h1>
+    <div class="hero-foot reveal">
+      <p>Diseñamos viviendas y locales y gestionamos la reforma de principio a fin: proyecto, presupuesto cerrado, coordinación de industriales y supervisión de obra. Un único interlocutor durante todo el proceso.</p>
+      <a href="#contacto" class="btn solid">Hablemos de tu proyecto</a>
+    </div>
+    <div class="hero-img ph reveal" data-label="Foto principal · pendiente"></div>
+  </div>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Proyectos</p><h2 style="margin-top:16px">Trabajo reciente</h2></div>
+        <p>Reformas integrales de vivienda, interiorismo comercial y espacios efímeros. Cada proyecto con su presupuesto definido antes de empezar.</p>
+      </div>
+      <div class="filters reveal" role="tablist">
+        <button class="on" data-f="all">Todos</button>
+        <button data-f="vivienda">Vivienda</button>
+        <button data-f="comercial">Comercial</button>
+        <button data-f="efimero">Stands</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Servicios</p><h2 style="margin-top:16px">Qué hacemos</h2></div>
+        <p>Puedes contratar solo el diseño o dejarnos todo el proceso, desde la primera visita hasta la entrega de llaves.</p>
+      </div>
+      <div class="services reveal">
+        <div class="svc">
+          <span class="n">01</span><h3>Interiorismo</h3>
+          <p>Distribución, materiales, iluminación y mobiliario, definidos con planos, 3D y una memoria de calidades clara.</p>
+          <ul><li>Anteproyecto y renders</li><li>Memoria de calidades</li><li>Cocinas, baños y armarios a medida</li><li>Mobiliario e iluminación</li></ul>
+        </div>
+        <div class="svc">
+          <span class="n">02</span><h3>Arquitectura interior</h3>
+          <p>Proyecto técnico de la reforma: estado actual, demoliciones, instalaciones y detalles constructivos.</p>
+          <ul><li>Levantamiento y estado actual</li><li>Proyecto ejecutivo</li><li>Instalaciones y climatización</li><li>Locales comerciales</li></ul>
+        </div>
+        <div class="svc">
+          <span class="n">03</span><h3>Gestión de reformas</h3>
+          <p>Presupuesto por partidas, coordinación de industriales y proveedores, y supervisión de la obra hasta la entrega.</p>
+          <ul><li>Presupuesto cerrado por partidas</li><li>Planificación y pagos por hitos</li><li>Coordinación de industriales</li><li>Supervisión y entrega</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo" class="method">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Método</p><h2 style="margin-top:16px">Un proceso claro, sin sorpresas</h2></div>
+        <p>Sabes en cada momento qué se está haciendo, cuánto cuesta y qué viene después.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><h3>Visita y briefing</h3><p>Conocemos el espacio, tus necesidades y el presupuesto disponible.</p></div>
+        <div class="step"><h3>Diseño</h3><p>Distribución, materiales y 3D hasta validar la propuesta.</p></div>
+        <div class="step"><h3>Presupuesto</h3><p>Partidas detalladas y memoria de calidades antes de empezar la obra.</p></div>
+        <div class="step"><h3>Obra</h3><p>Coordinamos industriales y proveedores y supervisamos la ejecución.</p></div>
+        <div class="step"><h3>Entrega</h3><p>Revisión final, repasos y documentación de lo instalado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estudio">
+    <div class="wrap studio">
+      <div class="ph v2 reveal" data-label="Retrato · pendiente"></div>
+      <div class="reveal">
+        <p class="eyebrow">Estudio</p>
+        <h2>Diseño y obra, con el mismo criterio</h2>
+        <p>L2L nace de la experiencia de Luis Raúl González, arquitecto por la Universidad Central de Venezuela y máster en Diseño del Espacio Interior por ELISAVA.</p>
+        <p>Tras más de quince años entre estudios de arquitectura, interiorismo, cocinas de diseño y dirección de obras en Barcelona, L2L une las dos partes que suelen ir separadas: pensar bien el espacio y llevar la obra con control técnico y económico.</p>
+        <div class="facts">
+          <div><b>15+</b><span>años de experiencia</span></div>
+          <div><b>1</b><span>interlocutor de principio a fin</span></div>
+          <div><b>100%</b><span>presupuesto definido antes de empezar</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2>¿Tienes un espacio que transformar?</h2>
+      <p>Cuéntanos qué tienes en mente. Te respondemos en 24–48 horas para organizar una primera visita.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:hola@l2l-lab.com?subject=Consulta%20proyecto">hola@l2l-lab.com</a>
+        <a class="btn" href="#" aria-disabled="true">WhatsApp</a>
+        <a class="btn" href="#" aria-disabled="true">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="y"></span> L2L · Barcelona</span><span>Arquitectura interior · Interiorismo · Gestión de reformas</span></div>
+</footer>
+
+<dialog id="modal">
+  <button class="close" aria-label="Cerrar" onclick="modal.close()">×</button>
+  <div class="m-inner">
+    <div class="m-imgs" id="m-imgs"></div>
+    <div class="m-text">
+      <p class="eyebrow" id="m-cat"></p>
+      <h3 id="m-title"></h3>
+      <div id="m-desc"></div>
+      <dl id="m-data"></dl>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ===== PROYECTOS =====
+   Para añadir un proyecto: copiar un bloque y cambiar los datos.
+   fotos: rutas tipo "img/proyecto/01.jpg" (si está vacío se muestra un marcador). */
+const PROYECTOS = [
+  {
+    titulo: "Concepción Arenal",
+    lugar: "Barcelona", año: "2026", cat: "vivienda", tipo: "Reforma integral de vivienda",
+    texto: ["Reforma integral de vivienda con redistribución, nueva cocina y baños, y climatización por conductos.",
+            "L2L desarrolló el proyecto, el presupuesto por partidas y la coordinación de los industriales durante la obra."],
+    datos: { "Alcance": "Diseño + gestión de obra", "Estado": "En ejecución" },
+    fotos: []
+  },
+  {
+    titulo: "Sant Joan 20",
+    lugar: "Terrassa", año: "2026", cat: "vivienda", tipo: "Reforma de vivienda",
+    texto: ["Reforma de vivienda gestionada de principio a fin: definición de acabados, presupuesto cerrado y supervisión de la obra hasta la entrega."],
+    datos: { "Alcance": "Diseño + gestión de obra", "Estado": "Entregado" },
+    fotos: []
+  },
+  {
+    titulo: "BERRIES",
+    lugar: "Paracuellos de Jarama, Madrid", año: "2026", cat: "comercial", tipo: "Estudio de pilates y bienestar",
+    texto: ["Reforma integral de un local de 72,5 m² para un espacio de bienestar y pilates. El concepto parte de los frutos rojos de la marca y busca transmitir calma y reconexión.",
+            "Estética mediterránea con materiales crudos y color: microcemento, morteros y estucos, cerámica de pequeño formato y carpintería de aluminio con vidrio acanalado entre recepción y zapatero."],
+    datos: { "Superficie": "72,5 m²", "Alcance": "Proyecto de interiorismo" },
+    fotos: []
+  },
+  {
+    titulo: "Meridiana 297",
+    lugar: "Barcelona", año: "2027", cat: "vivienda", tipo: "Reforma integral de vivienda",
+    texto: ["Reforma integral de vivienda en la Avenida Meridiana, desarrollada con el sistema de proyecto de L2L: briefing, diseño, memoria de calidades y presupuesto por partidas."],
+    datos: { "Alcance": "Diseño + gestión de obra", "Estado": "En proyecto" },
+    fotos: []
+  },
+  {
+    titulo: "DELULU",
+    lugar: "Barcelona", año: "2026", cat: "efimero", tipo: "Diseño de stand",
+    texto: ["Propuesta de stand para concurso: un espacio efímero que traslada la identidad de la marca a una pieza construida, pensada para atraer y ordenar el recorrido del visitante."],
+    datos: { "Alcance": "Diseño y visualización 3D" },
+    fotos: []
+  }
+];
+
+const grid = document.getElementById('grid'), modal = document.getElementById('modal');
+const vars = ['','v2','v3','v4'];
+const img = (src, i, label) => src
+  ? `<div class="img"><img src="${src}" alt="${label}" loading="lazy"></div>`
+  : `<div class="img ph ${vars[i%4]}" data-label="Fotos · pendientes"></div>`;
+
+PROYECTOS.forEach((p, i) => {
+  const el = document.createElement('article');
+  el.className = 'card reveal'; el.dataset.cat = p.cat;
+  el.innerHTML = `<div class="frame">${img(p.fotos[0], i, p.titulo)}</div>
+    <div class="meta"><div><h3>${p.titulo}</h3><p class="tag">${p.tipo}</p></div><span>${p.lugar}<br>${p.año}</span></div>`;
+  el.onclick = () => openP(p, i);
+  grid.appendChild(el);
+});
+
+function openP(p, i){
+  const fotos = p.fotos.length ? p.fotos : [null, null];
+  document.getElementById('m-imgs').innerHTML = fotos.map((f,k) => f
+    ? `<img src="${f}" alt="${p.titulo}" loading="lazy">`
+    : `<div class="ph ${vars[(i+k)%4]}" data-label="Foto · pendiente"></div>`).join('');
+  document.getElementById('m-cat').textContent = p.tipo;
+  document.getElementById('m-title').textContent = p.titulo;
+  document.getElementById('m-desc').innerHTML = p.texto.map(t => `<p>${t}</p>`).join('');
+  document.getElementById('m-data').innerHTML =
+    Object.entries({ "Ubicación": p.lugar, "Año": p.año, ...p.datos }).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  modal.showModal();
+}
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
+});
+
+document.querySelectorAll('.nav ul a').forEach(a => a.onclick = () => document.querySelector('.nav ul').classList.remove('open'));
+document.getElementById('y').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

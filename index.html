@@ -93,6 +93,8 @@ dialog::backdrop{background:rgba(20,19,17,.7)}
 .m-inner{display:grid;grid-template-columns:1.4fr 1fr}
 .m-imgs{display:grid;gap:4px}
 .m-imgs .ph{aspect-ratio:4/3}
+.m-imgs img{height:auto;max-height:80vh;object-fit:contain;background:#ece8e1}
+.hero-img{overflow:hidden}
 .m-text{padding:clamp(24px,4vw,48px);position:sticky;top:0;align-self:start}
 .m-text h3{font-size:clamp(28px,3vw,40px);line-height:1.1;margin:12px 0 20px}
 .m-text p{color:var(--mute);margin-bottom:16px}
@@ -172,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Diseñamos viviendas y locales y gestionamos la reforma de principio a fin: proyecto, presupuesto cerrado, coordinación de industriales y supervisión de obra. Un único interlocutor durante todo el proceso.</p>
       <a href="#contacto" class="btn solid">Hablemos de tu proyecto</a>
     </div>
-    <div class="hero-img ph reveal" data-label="Foto principal · pendiente"></div>
+    <div class="hero-img reveal"><img src="img/hero.jpg" alt="Cocina reformada por L2L en Terrassa" fetchpriority="high"></div>
   </div>
 
   <section id="proyectos">
@@ -291,7 +293,7 @@ const PROYECTOS = [
     lugar: "Barcelona", año: "", cat: "vivienda", tipo: "Reforma de vivienda",
     texto: ["Reforma de vivienda desarrollada por L2L: diseño, presupuesto por partidas y coordinación de la obra."],
     datos: { "Alcance": "Diseño + gestión de obra" },
-    fotos: []
+    fotos: ["img/maragall/01.jpg", "img/maragall/02.jpg", "img/maragall/03.jpg", "img/maragall/04.jpg", "img/maragall/05.jpg", "img/maragall/06.jpg", "img/maragall/07.jpg", "img/maragall/08.jpg"]
   },
   {
     titulo: "Olot 11",
@@ -299,51 +301,51 @@ const PROYECTOS = [
     texto: ["Reforma integral de vivienda con nueva distribución, desde los primeros planos hasta los repasos finales y la entrega.",
             "L2L se encargó del proyecto, el presupuesto, la coordinación de los industriales y el seguimiento de la obra."],
     datos: { "Alcance": "Diseño + gestión de obra", "Estado": "Entregado" },
-    fotos: []
+    fotos: ["img/olot/01.jpg", "img/olot/02.jpg", "img/olot/03.jpg", "img/olot/04.jpg", "img/olot/05.jpg", "img/olot/06.jpg", "img/olot/07.jpg", "img/olot/08.jpg"]
   },
   {
     titulo: "Marina 305",
     lugar: "Barcelona", año: "2026", cat: "vivienda", tipo: "Reforma de vivienda",
     texto: ["Reforma de vivienda con nueva cocina, gestionada por L2L desde el diseño y el presupuesto hasta la ejecución."],
     datos: { "Alcance": "Diseño + gestión de obra" },
-    fotos: []
+    fotos: ["img/marina/01.jpg", "img/marina/02.jpg", "img/marina/03.jpg", "img/marina/04.jpg", "img/marina/05.jpg", "img/marina/06.jpg", "img/marina/07.jpg", "img/marina/08.jpg"]
   },
   {
     titulo: "Sant Joan 20",
     lugar: "Terrassa", año: "2026", cat: "vivienda", tipo: "Reforma de vivienda",
     texto: ["Reforma de vivienda gestionada de principio a fin: definición de acabados, presupuesto cerrado y supervisión de la obra hasta la entrega."],
     datos: { "Alcance": "Diseño + gestión de obra", "Estado": "Entregado" },
-    fotos: []
+    fotos: ["img/santjoan/01.jpg", "img/santjoan/02.jpg", "img/santjoan/03.jpg", "img/santjoan/04.jpg", "img/santjoan/05.jpg", "img/santjoan/06.jpg", "img/santjoan/07.jpg", "img/santjoan/08.jpg"]
   },
   {
     titulo: "Concepción Arenal",
     lugar: "Barcelona", año: "2026", cat: "vivienda", tipo: "Reforma integral de vivienda",
     texto: ["Reforma integral de vivienda con redistribución, nueva cocina y baños, y climatización por conductos.",
             "L2L desarrolló el proyecto, el presupuesto por partidas y la coordinación de los industriales durante la obra."],
-    datos: { "Alcance": "Diseño + gestión de obra" },
-    fotos: []
+    datos: { "Imágenes": "Renders del proyecto", "Alcance": "Diseño + gestión de obra" },
+    fotos: ["img/ca/01.jpg", "img/ca/02.jpg", "img/ca/03.jpg", "img/ca/04.jpg", "img/ca/05.jpg", "img/ca/06.jpg", "img/ca/07.jpg", "img/ca/08.jpg"]
   },
   {
     titulo: "DELULU Lisboa",
     lugar: "Lisboa", año: "", cat: "efimero", tipo: "Diseño de stand",
     texto: ["Diseño de stand para feria: un espacio efímero que traslada la identidad de la marca a una pieza construida, pensada para atraer al visitante y ordenar su recorrido."],
-    datos: { "Alcance": "Diseño y visualización 3D" },
-    fotos: []
+    datos: { "Imágenes": "Renders del proyecto", "Alcance": "Diseño y visualización 3D" },
+    fotos: ["img/lisboa/01.jpg", "img/lisboa/02.jpg", "img/lisboa/03.jpg", "img/lisboa/04.jpg", "img/lisboa/05.jpg", "img/lisboa/06.jpg", "img/lisboa/07.jpg"]
   },
   {
     titulo: "BERRIES",
     lugar: "Paracuellos de Jarama, Madrid", año: "2026", cat: "comercial", tipo: "Estudio de pilates y bienestar",
     texto: ["Reforma integral de un local de 72,5 m² para un espacio de bienestar y pilates. El concepto parte de los frutos rojos de la marca y busca transmitir calma y reconexión.",
             "Estética mediterránea con materiales crudos y color: microcemento, morteros y estucos, cerámica de pequeño formato y carpintería de aluminio con vidrio acanalado entre recepción y zapatero."],
-    datos: { "Superficie": "72,5 m²", "Alcance": "Proyecto de interiorismo" },
-    fotos: []
+    datos: { "Imágenes": "Renders del proyecto", "Superficie": "72,5 m²", "Alcance": "Proyecto de interiorismo" },
+    fotos: ["img/berries/01.jpg", "img/berries/02.jpg", "img/berries/03.jpg", "img/berries/04.jpg", "img/berries/05.jpg", "img/berries/06.jpg", "img/berries/07.jpg", "img/berries/08.jpg"]
   },
   {
     titulo: "DELULU Roma",
     lugar: "Roma", año: "2026", cat: "efimero", tipo: "Diseño de stand",
     texto: ["Diseño de stand para feria, desarrollado junto a la productora del montaje: concepto, modelado 3D y visualizaciones para la aprobación de la marca."],
-    datos: { "Alcance": "Diseño y visualización 3D" },
-    fotos: []
+    datos: { "Imágenes": "Renders del proyecto", "Alcance": "Diseño y visualización 3D" },
+    fotos: ["img/roma/01.jpg", "img/roma/02.jpg", "img/roma/03.jpg", "img/roma/04.jpg", "img/roma/05.jpg", "img/roma/06.jpg", "img/roma/07.jpg", "img/roma/08.jpg"]
   }
 ];
 
